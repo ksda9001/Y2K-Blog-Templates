@@ -16,6 +16,40 @@
 
 模板集首页提供真实页面预览、独立打开、下载和源码复制。示例文章、作者、机构、日期均为虚构示例，不代表真实历史或记录。界面不会生成虚假的实时访客数、系统状态或读取任何账户数据。
 
+## 从零到自己的第一篇文章
+
+```bash
+git clone https://github.com/ksda9001/Y2K-Blog-Templates.git
+cd Y2K-Blog-Templates
+python -m http.server 8000
+```
+
+在 http://127.0.0.1:8000/ 选五套中的一套并下载 HTML。以 Aqua Index 为例，将 `templates/aqua.html` 复制到另一个目录并改名 `index.html`。无需任何 npm 安装。打开文件，先将页面标题/站名改为自己的。真实文章需要在现有文章列表和正文处各增加一段，例如：
+
+```html
+<article class="postcard" data-card data-tag="Notes">
+  <div class="meta"><time datetime="2027-01-01">2027-01-01</time> · Notes</div>
+  <h3><a href="#my-first-note">我的第一篇文章</a></h3>
+  <p>这里写摘要。</p>
+  <a class="postlink" href="#my-first-note">阅读 →</a>
+</article>
+<article class="postfull" id="my-first-note" data-article>
+  <a href="#home">← 全部文章</a>
+  <h2 tabindex="-1">我的第一篇文章</h2>
+  <p class="lead">这里写摘要。</p>
+  <div class="bodycopy"><p>这里写正文。</p></div>
+  <div class="article-bottom"><a href="#home">← 首页</a></div>
+</article>
+```
+
+第一段放在 `postlist` 中，第二段放在其他正文旁（`data-home` 容器之外），在归档列表中加入 `href="#my-first-note"`，并确保分类按钮包含 `Notes`。刷新后打开 `index.html#my-first-note`，应直接显示这篇文章；输入标题搜索或点击 Notes 可筛出条目。不要把二段一起嵌进首页列表。
+
+## 检查与排错
+
+- 下载需保留完整 HTML；使用复制按钮时建议通过本地 HTTP/HTTPS 打开合集，剪贴板被禁用时使用手动复制弹窗或直接下载。
+- 点击文章无效：查正文 ID 是否唯一、链接是否匹配、正文是否在 `data-home` 之外；分类属性需要同步。
+- 修改后按原测试检查；自定义文章数时仓库测试的三篇基线断言也需相应更新。示例日期只是虚构展示。
+
 ## 本地预览
 
 直接打开 `index.html` 或某个 HTML 即可浏览。源码一键复制需要通过 HTTP(S) 打开；本地启动：
