@@ -16,6 +16,40 @@ Five original personal weblog layouts inspired by 1999–2005 web design. Each i
 
 The gallery shows live miniatures of actual pages and lets you open, download or copy source for each template. Example posts, personas, institutions and dates are fictional, not real records. There are no fake live visitor counters or actual account/system data.
 
+## Your first post, from scratch
+
+```bash
+git clone https://github.com/ksda9001/Y2K-Blog-Templates.git
+cd Y2K-Blog-Templates
+python -m http.server 8000
+```
+
+Open http://127.0.0.1:8000/ and choose a template. For Aqua Index, copy `templates/aqua.html` to a separate folder as `index.html`; no npm installation. Change the document title and masthead. Add a new article card and its matching full body, for example:
+
+```html
+<article class="postcard" data-card data-tag="Notes">
+  <div class="meta"><time datetime="2027-01-01">2027-01-01</time> · Notes</div>
+  <h3><a href="#my-first-note">My first note</a></h3>
+  <p>Write the excerpt here.</p>
+  <a class="postlink" href="#my-first-note">Read →</a>
+</article>
+<article class="postfull" id="my-first-note" data-article>
+  <a href="#home">← All posts</a>
+  <h2 tabindex="-1">My first note</h2>
+  <p class="lead">Write the excerpt here.</p>
+  <div class="bodycopy"><p>Write the full entry here.</p></div>
+  <div class="article-bottom"><a href="#home">← Home</a></div>
+</article>
+```
+
+Put the first block in `postlist`; place the second beside the other full articles, outside the `data-home` container. Add `href="#my-first-note"` to the archive and ensure a Notes category button exists. Refresh: `index.html#my-first-note` should open the full entry directly, and searching for the title or selecting Notes should find it. Do not nest both blocks in the home list.
+
+## Troubleshooting
+
+- Download the whole HTML. For source copying use the gallery over local HTTP/HTTPS; if clipboard access is denied, use the manual source dialog or download.
+- An article link fails: verify a unique matching ID, that its body is outside `data-home`, and category attributes match.
+- If you add articles, update the original three-post test baseline as appropriate. Demo dates are fictional.
+
 ## Local preview
 
 Open `index.html` or an individual template directly. One-click source copying requires HTTP(S); run a local static server instead:
